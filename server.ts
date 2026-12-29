@@ -22,8 +22,8 @@ async function startServer() {
     }),
   });
 
-  // Single shared persistent multiplayer world room
-  gameServer.define('world', GameRoom);
+  // Shared persistent multiplayer world room, filtered by privateRoomId
+  gameServer.define('world', GameRoom).filterBy(['privateRoomId']);
 
   app.get('/api/health', async (_req, res) => {
     try {
