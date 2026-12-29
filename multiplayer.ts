@@ -41,7 +41,6 @@ export interface MultiplayerCallbacks {
   }) => void;
   onPlayerDamaged?: (payload: { damage: number; source: string }) => void;
   onWorldClock?: (day: number, timeOfDay: number) => void;
-  onChatMessage?: (msg: { sender: string; text: string; time: number }) => void;
 }
 
 const SERVER_URL = "https://scrapland--3.onrender.com";
@@ -344,10 +343,6 @@ export class WildreachMultiplayerClient {
       this.callbacks.onPlayerDamaged?.(payload);
     });
 
-    room.onMessage('chat_broadcast', (msg: { sender: string; text: string; time: number }) => {
-      this.callbacks.onChatMessage?.(msg);
-    });
-
     room.onStateChange((state) => {
       if (!state) return;
       const now = performance.now();
@@ -568,15 +563,6 @@ export class WildreachMultiplayerClient {
     if (!this.room) return;
     try {
       this.room.send('world_chunk_enemies', payload);
-    } catch {
-      // ignore
-    }
-  }
-
-  public sendChatMessage(text: string): void {
-    if (!this.room) return;
-    try {
-      this.room.send('chat_message', { text });
     } catch {
       // ignore
     }

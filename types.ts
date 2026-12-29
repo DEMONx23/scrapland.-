@@ -194,12 +194,10 @@ export type ToolKind =
 export interface ItemDef {
   id: string;
   name: string;
-  arName?: string;
   category: ItemCategory;
   rarity: ItemRarity;
   maxStack: number;
   description: string;
-  arDescription?: string;
   spriteKey: string;
   toolKind?: ToolKind;
   damage?: number;
@@ -568,9 +566,6 @@ export interface ControlOffsets {
   climbUpBtnY?: number;
   climbDownBtnX?: number;
   climbDownBtnY?: number;
-  chatBtnX?: number;
-  chatBtnY?: number;
-  chatBtnScale?: number;
   // Legacy grouped fields kept optional for backward compatibility with older saved settings
   leftPadX?: number;
   leftPadY?: number;
@@ -675,6 +670,5 @@ export interface EngineSnapshot {
     playerName: string;
     roomId?: string;
     isPrivate?: boolean;
-    chatMessages?: Array<{ sender: string; text: string; time: number }>;
   };
 }

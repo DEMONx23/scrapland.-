@@ -148,14 +148,6 @@ export class GameRoom extends Room<WorldRoomState> {
       this.handleChunkDiscovery(client, payload);
     });
 
-    this.onMessage('chat_message', (client, data: { text: string }) => {
-      const rec = this.playerRecords.get(client.sessionId);
-      const senderName = rec?.name || 'Ranger';
-      const text = String(data?.text || '').trim().slice(0, 160);
-      if (!text) return;
-      this.broadcast('chat_broadcast', { sender: senderName, text, time: Date.now() });
-    });
-
     this.setSimulationInterval((dtMs) => {
       this.stepSimulation(Math.min(0.1, dtMs / 1000));
     }, SIM_STEP_MS);

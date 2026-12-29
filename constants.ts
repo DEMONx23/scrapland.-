@@ -253,7 +253,6 @@ export const ITEMS: Record<string, ItemDef> = {
   stone_pickaxe: {
     id: 'stone_pickaxe',
     name: 'Starter Rock',
-    arName: 'حجر البداية',
     category: 'tool',
     rarity: 'common',
     maxStack: 1,
@@ -270,7 +269,6 @@ export const ITEMS: Record<string, ItemDef> = {
   wood_pickaxe: {
     id: 'wood_pickaxe',
     name: 'Timber Pickaxe',
-    arName: 'معول خشبي',
     category: 'tool',
     rarity: 'common',
     maxStack: 1,
@@ -286,7 +284,6 @@ export const ITEMS: Record<string, ItemDef> = {
   iron_pickaxe: {
     id: 'iron_pickaxe',
     name: 'Iron Pickaxe',
-    arName: 'معول حديدي',
     category: 'tool',
     rarity: 'uncommon',
     maxStack: 1,
@@ -302,7 +299,6 @@ export const ITEMS: Record<string, ItemDef> = {
   crystal_pickaxe: {
     id: 'crystal_pickaxe',
     name: 'Aether Pickaxe',
-    arName: 'معول أثيري',
     category: 'tool',
     rarity: 'rare',
     maxStack: 1,
@@ -318,7 +314,6 @@ export const ITEMS: Record<string, ItemDef> = {
   wood_axe: {
     id: 'wood_axe',
     name: 'Hatchet',
-    arName: 'فأس حطب',
     category: 'tool',
     rarity: 'common',
     maxStack: 1,
@@ -334,7 +329,6 @@ export const ITEMS: Record<string, ItemDef> = {
   upgrade_hammer: {
     id: 'upgrade_hammer',
     name: 'Builder Mallet',
-    arName: 'مطرقة الترقية',
     category: 'tool',
     rarity: 'uncommon',
     maxStack: 1,
